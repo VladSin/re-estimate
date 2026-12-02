@@ -22,6 +22,8 @@ public class Expense {
     private UUID createdBy;
     @Column(name = "work_id")
     private UUID workId;
+    @Column(name = "receipt_id")
+    private UUID receiptId;
     @Column(nullable = false, length = 20)
     private String type;
     @Column(nullable = false, length = 180)

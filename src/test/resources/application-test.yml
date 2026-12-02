@@ -1,0 +1,21 @@
+app:
+  security:
+    jwt-secret: "QZ1Vp+Avln5ovIWCHdhRbIslAMtikmFjns3an6em3hS3tieZW5f+txG416eiNdtg"
+  storage:
+    local-root: ./build/test-private-files
+  upload:
+    max-bytes: 10485760
+  cors:
+    allowed-origins: http://localhost:8080
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+logging:
+  level:
+    org.hibernate.SQL: warn
+    org.testcontainers: warn

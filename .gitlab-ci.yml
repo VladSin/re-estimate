@@ -1,15 +1,30 @@
 image: gradle:8.14-jdk21
+
 stages: [test, package]
+
 variables:
   GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+  # Testcontainers talks to the Docker-in-Docker service below.
+  DOCKER_HOST: tcp://docker:2375
+  DOCKER_TLS_CERTDIR: ""
+  # Docker Engine 29 requires API 1.40+ while docker-java still defaults to 1.32.
+  DOCKER_API_VERSION: "1.44"
+
 cache:
   paths: [.gradle/caches, .gradle/wrapper]
+
 test:
   stage: test
-  script: gradle --no-daemon clean test
+  services:
+    - name: docker:27-dind
+      alias: docker
+  script:
+    - ./gradlew --no-daemon clean test
+
 package:
   stage: package
-  script: gradle --no-daemon bootJar
+  script:
+    - ./gradlew --no-daemon bootJar
   artifacts:
     paths: [build/libs/*.jar]
     expire_in: 7 days

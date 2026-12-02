@@ -12,4 +12,8 @@ public class LoggingEmailSender implements EmailSender {
     public void sendVerification(String email, String token) {
         log.warn("DEV ONLY verification token for {}: {}", email, token);
     }
+
+    public void sendPasswordReset(String email, String token) {
+        log.warn("DEV ONLY password reset token for {}: {}", email, token);
+    }
 }

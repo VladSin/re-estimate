@@ -1,8 +1,8 @@
 spring:
   application:
     name: r-estimate
-  profiles:
-    default: local
+  config:
+    import: optional:file:.env[.properties]
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5431/restimate}
     username: ${DB_USERNAME:restimate}
@@ -44,10 +44,14 @@ springdoc:
     tags-sorter: alpha
 app:
   security:
-    jwt-secret: ${JWT_SECRET}
+    # Required. Use a Base64-encoded secret of at least 32 random bytes.
+    # Generate with: openssl rand -base64 48
+    jwt-secret: ${JWT_SECRET:R+f21c5fU9VT5/+/nemwHW3QjSUClAa629E2sj9G5gY=}
     access-token-minutes: 10
     refresh-token-days: 30
   storage:
     local-root: ${FILE_STORAGE_ROOT:./var/private-files}
   upload:
     max-bytes: 10485760
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:8080,http://localhost:3000}

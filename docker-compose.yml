@@ -15,16 +15,22 @@ services:
   app:
     build: .
     environment:
-      SPRING_PROFILES_ACTIVE: local
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-local}
       DB_URL: jdbc:postgresql://postgres:5431/restimate
       DB_USERNAME: restimate
       DB_PASSWORD: ${DB_PASSWORD:-restimate_local_only}
-      JWT_SECRET: ${JWT_SECRET:-secret}
+      JWT_SECRET: ${JWT_SECRET:-R+f21c5fU9VT5/+/nemwHW3QjSUClAa629E2sj9G5gY=} #?JWT_SECRET must be set to a Base64-encoded secret of at least 32 random bytes
       FILE_STORAGE_ROOT: /data/private-files
     ports: ["8080:8080"]
     volumes: ["private_files:/data/private-files"]
     depends_on:
       postgres: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 30s
 volumes:
   pgdata:
   private_files:

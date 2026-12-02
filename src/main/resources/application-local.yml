@@ -1,4 +1,2 @@
-app:
-  security:
-    # Local-only key. Production must inject JWT_SECRET (base64, >= 32 random bytes).
-    jwt-secret: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+# Local profile intentionally does not define any JWT secret.
+# Secrets are loaded from environment variables or the ignored .env file.
