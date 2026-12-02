@@ -1,0 +1,4 @@
+app:
+  security:
+    # Local-only key. Production must inject JWT_SECRET (base64, >= 32 random bytes).
+    jwt-secret: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=

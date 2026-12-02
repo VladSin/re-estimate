@@ -1,0 +1,16 @@
+image: gradle:8.14-jdk21
+stages: [test, package]
+variables:
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+cache:
+  paths: [.gradle/caches, .gradle/wrapper]
+test:
+  stage: test
+  script: gradle --no-daemon clean test
+package:
+  stage: package
+  script: gradle --no-daemon bootJar
+  artifacts:
+    paths: [build/libs/*.jar]
+    expire_in: 7 days
+  only: [main, master, tags]
